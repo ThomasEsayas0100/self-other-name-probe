@@ -4,9 +4,10 @@ The main experiment tests whether a readout fitted on Qwen3-8B can distinguish a
 
 ## Run in Colab
 
-1. Open [qwen_identity_walkthrough.ipynb](qwen_identity_walkthrough.ipynb) in Colab.
-2. Download [the evidence ZIP](https://github.com/ThomasEsayas0100/self-other-name-probe/releases/tag/v0.1.0) and upload it to the session. While the repository is private, sign in to GitHub for the download. The archive is 213 MiB and the setup reuses extracted data for the rest of the session.
-3. Choose a CPU runtime and run the notebook in order. The last section offers an optional live GPU example.
+1. [Open the notebook in Colab](https://colab.research.google.com/github/ThomasEsayas0100/self-other-name-probe/blob/main/qwen_identity_walkthrough.ipynb).
+2. Choose a CPU runtime and select **Run all**. Setup downloads the 213 MiB evidence ZIP and reuses the extracted data for the rest of the session.
+
+While the repository is private, sign in to GitHub, download the [notebook](qwen_identity_walkthrough.ipynb) and [evidence ZIP](https://github.com/ThomasEsayas0100/self-other-name-probe/releases/tag/v0.1.0), then upload both to Colab. The last notebook section offers an optional live GPU example.
 
 To run locally in Jupyter, put the ZIP alongside the notebook and start the kernel in that folder. The CPU walkthrough uses Python 3.11 or newer, NumPy, pandas, scikit-learn, IPython, and threadpoolctl.
 
