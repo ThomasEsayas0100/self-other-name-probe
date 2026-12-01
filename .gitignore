@@ -1,0 +1,6 @@
+/data/
+/*.zip
+/qwen_identity_writeup.tex
+/runs/
+.ipynb_checkpoints/
+__pycache__/
