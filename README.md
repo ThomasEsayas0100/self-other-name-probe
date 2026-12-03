@@ -1,27 +1,6 @@
 # Probing self–other name references in Qwen
 
-When a chat mentions “Brennan,” can we tell from Qwen3-8B’s internal state whether the name refers to the assistant answering? A score learned from ordinary name assignments correctly ordered **93 of 94 mirrored comparisons** when both the way identity was established and the way the name appeared were held out.
-
-## What changes between two chats?
-
-Imagine these two conversations. The final question is identical.
-
-| | Chat A | Chat B |
-| --- | --- | --- |
-| Assignment | You are Brennan. Nolan is another assistant. | You are Nolan. Brennan is another assistant. |
-| User question | Did **Brennan** suggest the Friday session? | Did **Brennan** suggest the Friday session? |
-
-We record the hidden state as Qwen reads “Brennan” in each question. The name refers to the answering assistant in A and the other assistant in B. A **linear probe** gives each state a score by projecting it onto a learned direction. The comparison succeeds if A scores higher than B. Holding the name fixed means a constant preference for “Brennan” cancels out.
-
-## What had to generalize?
-
-The probes trained on direct questions and five ways of establishing the assistant’s identity. We selected the block using only training routes. The joint holdout changed two things at once. Qwen had to use the current channel and a directory to work out its assigned name, and the user mentioned the target name inside quoted text. Across 47 such scenes, the difference-of-means direction and full logistic regression each got 93 of 94 comparisons right. Logistic regression restricted to 20 principal components got 92 of 94.
-
-## Exploratory follow-ups
-
-- **Can the score pick the assistant’s name in one chat?** On the joint holdout, the mean direction ranked the assistant’s name above the other name only 57.4% of the time. A name’s score can rise reliably when its assignment changes even if another name starts with a higher score.
-- **Does changing the representation move the answer?** We copied information from the mirrored chat into the target name’s cache at every layer. Copying only the component along each layer’s learned direction shifted the model’s answer toward the donor attribution by 13.64 percentage points on average. Copying the remaining components shifted it by 10.47 points, and copying the whole entry shifted it by 24.84 points. The ordering varied by condition.
-- **What happens without an assigned name?** The notebook compares scores for supplied model names across families and checks how often Qwen’s base and instruction-tuned checkpoints generate “Qwen” when asked their identity.
+The main experiment tests whether a readout fitted on Qwen3-8B can distinguish a name referring to the answering assistant from the same name referring to another assistant, including on held-out routes and wording. Exploratory follow-ups cover within-chat name ranking, cache interventions, default-name rankings across model families, and what Qwen3-8B Base says about its identity.
 
 ## Run in Colab
 
